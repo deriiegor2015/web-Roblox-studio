@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Roblox Studio Web - Mobile & PC Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Верхня панель Ribbon Bar -->
+    <div id="ribbon">
+        <div class="ribbon-tabs">
+            <button class="ribbon-tab-btn active" onclick="switchRibbonTab('home')">Home</button>
+            <button class="ribbon-tab-btn" onclick="spawnPart('Block')">➕ Part</button>
+            <button class="ribbon-tab-btn" onclick="spawnPart('Wedge')">📐 Wedge</button>
+        </div>
+        <div class="ribbon-content">
+            <button class="ribbon-btn" id="play-btn">▶ Play</button>
+            <button class="ribbon-btn" onclick="togglePanels()">📱 Панелі</button>
+        </div>
+    </div>
+
+    <!-- Мобільні кнопки керування (з'являються під час Play) -->
+    <div id="mobile-controls" style="display: none;">
+        <div class="dpad-row">
+            <button class="dpad-btn" ontouchstart="setKey('KeyW', true)" ontouchend="setKey('KeyW', false)" onmousedown="setKey('KeyW', true)" onmouseup="setKey('KeyW', false)">⬆️</button>
+        </div>
+        <div class="dpad-row">
+            <button class="dpad-btn" ontouchstart="setKey('KeyA', true)" ontouchend="setKey('KeyA', false)" onmousedown="setKey('KeyA', true)" onmouseup="setKey('KeyA', false)">⬅️</button>
+            <button class="dpad-btn" ontouchstart="setKey('KeyS', true)" ontouchend="setKey('KeyS', false)" onmousedown="setKey('KeyS', true)" onmouseup="setKey('KeyS', false)">⬇️</button>
+            <button class="dpad-btn" ontouchstart="setKey('KeyD', true)" ontouchend="setKey('KeyD', false)" onmousedown="setKey('KeyD', true)" onmouseup="setKey('KeyD', false)">➡️</button>
+        </div>
+    </div>
+
+    <!-- Бічні панелі (Explorer & Properties) -->
+    <div id="ui-panels-container">
+        <div class="panel" id="explorer-panel">
+            <div class="panel-header">Explorer</div>
+            <div class="panel-content explorer-content">
+                <ul id="workspace-tree" class="tree-list">
+                    <li class="service-item">📁 Workspace
+                        <ul>
+                            <li onclick="selectByName('Baseplate')">├── 🟩 Baseplate</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="panel" id="properties-panel">
+            <div class="panel-header" id="prop-title">Properties</div>
+            <div class="panel-content" id="prop-content">
+                <p class="empty-text">Оберіть об'єкт.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Консоль та Скрипти -->
+    <div id="left-panels">
+        <div class="editor-box">
+            <textarea id="script-editor">print("Luau Mobile Engine активний!")</textarea>
+            <div id="console-output">> [System]: Готово до мобільної розробки.</div>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
