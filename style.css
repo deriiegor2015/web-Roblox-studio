@@ -1,0 +1,139 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #181818;
+    color: #d4d4d4;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 60px;
+    background: #252526;
+    border-bottom: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    box-sizing: border-box;
+}
+
+.ribbon-tabs {
+    display: flex;
+    background: #1e1e1e;
+    height: 22px;
+    border-bottom: 1px solid #333;
+    padding-left: 5px;
+}
+
+.ribbon-tab-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 10px;
+    padding: 0 8px;
+    cursor: pointer;
+}
+
+.ribbon-content {
+    display: flex;
+    align-items: center;
+    padding: 4px 10px;
+    gap: 6px;
+    height: 38px;
+}
+
+.ribbon-btn {
+    background: #007acc;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.ribbon-btn.active { background: #d9534f; }
+#canvas-container { width: 100vw; height: 100vh; }
+
+/* Адаптивні панелі для мобільних та ПК */
+.panel {
+    position: absolute;
+    right: 5px;
+    width: 220px;
+    background: #252526;
+    border: 1px solid #333;
+    border-radius: 6px;
+    z-index: 10;
+    overflow: hidden;
+}
+
+#explorer-panel { top: 68px; height: 25vh; }
+#properties-panel { top: calc(25vh + 76px); height: 25vh; }
+
+.panel-header {
+    background: #2d2d2d;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    border-bottom: 1px solid #333;
+}
+
+.panel-content { padding: 6px; font-size: 10px; }
+.explorer-content { max-height: 120px; overflow-y: auto; }
+.tree-list { list-style: none; padding: 0; margin: 0; }
+.tree-list ul { list-style: none; padding-left: 10px; margin: 2px 0; }
+.empty-text { color: #888; text-align: center; margin-top: 5px; }
+
+.property-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.property-row input { background: #1e1e1e; border: 1px solid #444; color: white; padding: 2px; width: 90px; font-size: 10px; }
+
+/* Ліва панель (скрипти сховані на мобільних за замовчуванням для економії місця) */
+#left-panels {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 240px;
+    z-index: 10;
+}
+.editor-box { background: #252526; border: 1px solid #333; border-radius: 6px; overflow: hidden; }
+textarea { width: calc(100% - 8px); height: 40px; background: #1e1e1e; color: #4ec9b0; border: none; font-size: 9px; margin: 4px; }
+#console-output { height: 35px; background: #0c0c0c; color: #00ff00; font-size: 8px; padding: 4px; overflow-y: auto; }
+
+/* Мобільний джойстик керування */
+#mobile-controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    z-index: 30;
+}
+.dpad-row { display: flex; gap: 5px; }
+.dpad-btn {
+    width: 45px;
+    height: 45px;
+    background: rgba(0, 122, 204, 0.7);
+    border: 1px solid white;
+    border-radius: 50%;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+}
+.dpad-btn:active { background: rgba(0, 152, 255, 0.9); }
+
+/* Медіазапит для повного екрану на смартфонах */
+@media (max-width: 768px) {
+    #left-panels { display: none; } /* Ховаємо редактор коду на телефонах, щоб залишити місце для сцени */
+}
